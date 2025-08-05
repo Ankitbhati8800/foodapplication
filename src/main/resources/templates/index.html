@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aapka Khana Aapke Dwar</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ... (existing styles) ... */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="app-name">Aapka Khana Aapke Dwar</h1>
+        <p class="tagline">हम खाना नहीं, प्यार परोसते हैं...</p>
+
+        <header class="top-bar">
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="current-location-display" th:text="${currentLocation}">Detecting Location...</span>
+                <button id="change-location-btn" style="margin-left: 10px; padding: 5px 10px; cursor: pointer;">Change Location</button>
+            </div>
+        </header>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Restaurant name, cuisine, or a dish...">
+            <div class="search-results"></div>
+        </div>
+
+        <a href="/cart" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cart-item-count">0</span>
+        </a>
+
+        <section class="promotions">
+            <div class="promotion-banner" th:each="promotion : ${promotions}">
+                <h3 th:text="${promotion.title}"></h3>
+                <p th:text="${promotion.subtitle}"></p>
+                <small th:if="${promotion.description}" th:text="${promotion.description}"></small>
+                <img th:if="${promotion.imageUrl}" th:src="@{${promotion.imageUrl}}" alt="Promotion Image">
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2>Eat what makes you happy</h2>
+            <div class="category-list">
+                <a href="#" class="category-item" th:each="category : ${categories}"
+                   th:data-category="${category.name}">
+                    <img th:src="@{${category.imageUrl}}" th:alt="${category.name}">
+                    <span th:text="${category.name}"></span>
+                </a>
+                <a href="#" class="category-item" data-category="Sweets">
+                    <img th:src="@{/images/sweets.png}" alt="Sweets">
+                    <span>Sweets</span>
+                </a>
+                <a href="#" class="category-item" data-category="Beverages">
+                    <img th:src="@{/images/beverages.png}" alt="Beverages">
+                    <span>Beverages</span>
+                </a>
+                <a href="#" class="category-item" data-category="Biryani">
+                    <img th:src="@{/images/biryani.png}" alt="Biryani">
+                    <span>Biryani</span>
+                </a>
+                <a href="#" class="category-item" data-category="South Indian">
+                    <img th:src="@{/images/south_indian.png}" alt="South Indian">
+                    <span>South Indian</span>
+                </a>
+                <a href="#" class="category-item" data-category="Chinese">
+                    <img th:src="@{/images/chinese.png}" alt="Chinese">
+                    <span>Chinese</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="restaurant-list">
+            <h2>Restaurants Near You</h2>
+            <div class="restaurant-grid">
+                </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <a href="/" class="nav-item active">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Order</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-utensils"></i>
+                <span>Go Out</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-crown"></i>
+                <span>Pro</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-heartbeat"></i>
+                <span>Nutrition</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span>Donate</span>
+            </a>
+        </nav>
+    </div>
+
+    <div id="location-modal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); z-index: 101;">
+        <h3>Enter Your Location</h3>
+        <input type="text" id="new-location-input" placeholder="City, State, Country">
+        <button id="update-location-btn" style="margin-top: 10px; padding: 8px 15px; cursor: pointer;">Update Location</button>
+        <button id="cancel-location-btn" style="margin-top: 10px; margin-left: 10px; padding: 8px 15px; cursor: pointer;">Cancel</button>
+    </div>
+    <div id="modal-backdrop" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 100;"></div>
+
+    <footer class="footer">
+        An initiative by Thakur Ankit Bhati
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

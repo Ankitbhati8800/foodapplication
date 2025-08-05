@@ -1,0 +1,13 @@
+package com.example.demo.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import com.example.demo.model.Admin;
+import java.util.Optional;
+
+@Repository  // Ensures Spring recognizes this as a repository bean
+public interface AdminRepository extends JpaRepository<Admin, Long> {
+
+    // Custom query method to find Admin by username (if needed)
+    Optional<Admin> findByUsername(String username);
+}

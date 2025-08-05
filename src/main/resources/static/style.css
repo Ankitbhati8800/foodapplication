@@ -1,0 +1,83 @@
+/* ... (existing styles) ... */
+
+/* Style for the location change button */
+.top-bar .location button {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 0.9em;
+    outline: none;
+}
+
+.top-bar .location button:hover {
+    background-color: #e0e0e0;
+}
+
+/* Style for the modal backdrop */
+#modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+/* Style for the location modal */
+#location-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 101;
+}
+
+#location-modal h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+#new-location-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+#update-location-btn, #cancel-location-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+#update-location-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#update-location-btn:hover {
+    background-color: #0056b3;
+}
+
+#cancel-location-btn {
+    background-color: #dc3545;
+    color: white;
+    margin-left: 10px;
+}
+
+#cancel-location-btn:hover {
+    background-color: #c82333;
+}
